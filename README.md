@@ -4,7 +4,7 @@
 
 ## Resumo do Projeto
 
-O projeto consiste no desenvolvimento de uma maquete de estacionamento inteligente utilizando sensores, atuadores e microcontroladores. Sendo **dois módulos ESP8266**, onde cada módulo é responsável pelo monitoramento descentralizado de 4 vagas (totalizando 8 vagas).
+O projeto consiste no desenvolvimento de uma maquete de estacionamento inteligente utilizando sensores, atuadores e microcontroladores. Sendo **três módulos ESP8266**, onde cada módulo é responsável pelo monitoramento de 2 vagas (totalizando 6 vagas).
 
 A partir da leitura de sensores ultrassônicos, o sistema identifica se uma vaga está livre ou ocupada, acende LEDs indicativos locais e atualiza um monitor central para que o usuário acompanhe a capacidade do estacionamento em tempo real.
 
@@ -15,9 +15,9 @@ A partir da leitura de sensores ultrassônicos, o sistema identifica se uma vaga
 
 * **Sinalização Visual Local:** LEDs em cada vaga indicando o status atual (Ex: Verde para Livre, Vermelho para Ocupada).
 
-* **Processamento Distribuído:** Uso de 2x ESP8266 dividindo a carga de leitura (4 vagas por microcontrolador).
+* **Processamento Distribuído:** Uso de 3x ESP8266 dividindo a carga de leitura (2 vagas por microcontrolador).
 
-* **Interface de Contagem:** Exibição centralizada da quantidade de vagas disponíveis. Integrado via Wi-Fi, ao HiveMQ WebSocket, pelo protocoloc MQTT.
+* **Interface de Contagem:** Exibição centralizada da quantidade de vagas disponíveis. Integrado via Wi-Fi, ao HiveMQ WebSocket, pelo protocolo MQTT.
 
 
 ## Lista de Componentes (Hardware)
@@ -27,20 +27,18 @@ Abaixo está a lista atualizada de materiais utilizados no protótipo:
 | Qtd. | Componente | Função no Projeto | 
 | ----- | ----- | ----- | 
 | **3** | **Módulo ESP8266** (NodeMCU/Wemos) | Microcontroladores com Wi-Fi. Cada um processa e controla os dados de 4 vagas. | 
-| **6** | Sensores Ultrassônicos HC-SR04 | Detecção da presença de veículos nas 8 vagas da maquete. | 
+| **6** | Sensores Ultrassônicos HC-SR04 | Detecção da presença de veículos nas 6 vagas da maquete. | 
 | **6** | LEDs | Indicação visual do estado individual de cada vaga. | 
 | **6** | Resistores | Controle da corrente nos LEDs | 
 | **1** | Monitor | Exibição das vagas disponíveis. Conectado ao HiveMQ. | 
 | **-** | Protoboards e Cabos Jumper | Montagem e interligação elétrica dos componentes. | 
 | **3** | Cabo Micro-USB | Alimentação dos microcontroladores e periféricos. | 
-| **1** | Estrutura da Maquete | Base e divisórias físicas para representar o estacionamento. | 
+| **-** | Estrutura da Maquete | Base e divisórias físicas para representar o estacionamento. | 
 
 
 ## Arquitetura do Sistema
 
-A arquitetura foi dividida para contornar a limitação de portas (GPIOs) e otimizar a leitura dos sensores:
-
-1. **ESP8266 2:** Lê 2 sensores ultrassônicos, controla 2 LEDs de status.
+1. **ESP8266 1:** Lê 2 sensores ultrassônicos, controla 2 LEDs de status.
 
 2. **ESP8266 2:** Lê 2 sensores ultrassônicos, controla 2 LEDs de status.
 
@@ -125,6 +123,6 @@ Tópico MQTT: estacionamento/vagas
 
 * Daniel Schwartz Cantarella
 
-* Tiago Rosemberg Barcellos
-
 * Pedro Bindaco Olioza
+
+* Tiago Rosemberg Barcellos
