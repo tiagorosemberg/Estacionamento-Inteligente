@@ -114,9 +114,9 @@ Abaixo está a lista atualizada de materiais utilizados no protótipo:
 
 Utilizando o HiveMQ, que serve como uma central de mensagens que conecta e organiza a comunicação entre dispositivos (como sensores e robôs) e sistemas de computador.
 
-Broker Server: mqtt-dashboard.com
-Porta WSS: 8884
-Tópico MQTT: estacionamento/vagas
+* Broker Server: mqtt-dashboard.com
+* Porta WSS: 8884
+* Tópico MQTT: estacionamento/vagas
 
 
 ## Membros do Grupo
