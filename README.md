@@ -26,10 +26,10 @@ Abaixo está a lista atualizada de materiais utilizados no protótipo:
 
 | Qtd. | Componente | Função no Projeto | 
 | ----- | ----- | ----- | 
-| **3** | **Módulo ESP8266** (NodeMCU/Wemos) | Microcontroladores com Wi-Fi. Cada um processa e controla os dados de 4 vagas. | 
+| **3** | **Módulo ESP8266** | Microcontroladores com Wi-Fi. Cada um processa e controla os dados de 2 vagas. | 
 | **6** | Sensores Ultrassônicos HC-SR04 | Detecção da presença de veículos nas 6 vagas da maquete. | 
-| **6** | LEDs | Indicação visual do estado individual de cada vaga. | 
-| **6** | Resistores | Controle da corrente nos LEDs | 
+| **12** | LEDs | Indicação visual do estado individual de cada vaga. | 
+| **12** | Resistores | Controle da corrente nos LEDs | 
 | **1** | Monitor | Exibição das vagas disponíveis. Conectado ao HiveMQ. | 
 | **-** | Protoboards e Cabos Jumper | Montagem e interligação elétrica dos componentes. | 
 | **3** | Cabo Micro-USB | Alimentação dos microcontroladores e periféricos. | 
@@ -44,7 +44,7 @@ Abaixo está a lista atualizada de materiais utilizados no protótipo:
 
 3. **ESP8266 3:** Lê 2 sensores ultrassônicos, controla 2 LEDs de status. 
 
-4. **Comunicação / Exibição:** Os dois módulos ESP8266 se comunicam via rede Wi-Fi(protocolo MQTT) para avaliar as vagas livres e enviar a informação final ao monitor.
+4. **Comunicação / Exibição:** Os três módulos ESP8266 se comunicam via rede Wi-Fi(protocolo MQTT) para avaliar as vagas livres e enviar a informação final ao monitor.
 
  ![Esquemático do Circuito](./imagens/esquematico_todo.png)
  
@@ -76,7 +76,7 @@ Abaixo está a lista atualizada de materiais utilizados no protótipo:
 
   **OBSERVAÇÃO** - Para o Arduino IDE, serão necessários esses passos:
 
-   * Abra o ArduinoIDE, no cabeçalho clique em Arquivo → Preferências. Na janela de configurações dentro preferências localize o campo “URLs Adicionais para Gerenciadores de Placas” e cole este link [http://arduino.esp8266.com/stable/package_esp8266com_index.json](http://arduino.esp8266.com/stable/package_esp8266com_index.json) no espaço indicado e aperte o botão OK.
+   * Abra o Arduino IDE, no cabeçalho clique em Arquivo → Preferências. Na janela de configurações dentro de preferências localize o campo “URLs Adicionais para Gerenciadores de Placas” e cole este link [http://arduino.esp8266.com/stable/package_esp8266com_index.json](http://arduino.esp8266.com/stable/package_esp8266com_index.json) no espaço indicado e aperte o botão OK.
  
    * Em seguida vá para o menu Ferramentas → Placa → Gerenciador de Placas e no campo de pesquisa, digite ESP8266 e procure por “esp8266 by ESP8266 Community”. Clique em instalar e após a instalação, reinicie o ArduinoIDE.
  
@@ -92,7 +92,7 @@ Abaixo está a lista atualizada de materiais utilizados no protótipo:
    
    ```
 
-2. Abra o arquivo do código fonte `.ino` na sua IDE.
+2. Abra o arquivo do código-fonte `.ino` na sua IDE.
 
 3. Configure as credenciais de Wi-Fi (SSID e Senha) no código.
   
@@ -104,7 +104,7 @@ Abaixo está a lista atualizada de materiais utilizados no protótipo:
 
 
 
-**ATENÇÃO:** Confira a pinagem correta de acordo com o seu microcontrolador. No código desse projeto utilizamos um ESP8266, e os pinos atribuidos estão comentados no código.
+**ATENÇÃO:** Confira a pinagem correta de acordo com o seu microcontrolador. No código desse projeto utilizamos um ESP8266, e os pinos atribuídos estão comentados no código.
 
    ![Esquemático do Circuito](./imagens/ESP8266_PINOUT.png)
    
